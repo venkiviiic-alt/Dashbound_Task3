@@ -27,4 +27,4 @@ Precision-based movement involving running, jumping and dashing to overcome obst
 4. Run the project.
 
 ## Gameplay
-See `Task2_Gameplay.mp4` for the gameplay demonstration.
+watch the gameplay video: https://youtu.be/3JNhDPrZhd4
