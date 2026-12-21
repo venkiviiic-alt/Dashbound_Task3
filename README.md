@@ -12,12 +12,13 @@ Precision-based movement involving running, jumping and dashing to overcome obst
 - Moving platforms
 - Spike and laser hazards
 - Level completion and restart systems
+- dash cooldown for 5 seconds
 
 ## Controls
 - A / Left Arrow – Move left
 - D / Right Arrow – Move right
 - Space – Jump
-- Dash key – Dash
+- E – Dash
 - R – Restart after failure
 
 ## How to Run
