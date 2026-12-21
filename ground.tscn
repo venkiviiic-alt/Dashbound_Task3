@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cqef1dsdtikhy"]
+
+[ext_resource type="Texture2D" uid="uid://cxc0vn5ddnn7v" path="res://assets/level1 texture/background.png" id="1_s3mfy"]
+[ext_resource type="PackedScene" uid="uid://3krwxr8y7plo" path="res://player.tscn" id="1_yh8r4"]
+[ext_resource type="Texture2D" uid="uid://p0d6lnxveejm" path="res://assets/level1 texture/ground.png" id="2_t7tip"]
+[ext_resource type="Texture2D" uid="uid://bu3upst10sfm2" path="res://assets/level1 texture/platform_support_wide_01.png" id="3_wnojy"]
+[ext_resource type="Texture2D" uid="uid://bhwt36nsank6j" path="res://assets/level1 texture/spikes_long_01.png" id="4_vkp31"]
+[ext_resource type="Texture2D" uid="uid://cygdvf62osnld" path="res://assets/level1 texture/platform_support_narrow_01.png" id="5_vkp31"]
+[ext_resource type="Texture2D" uid="uid://v4c30muhq4la" path="res://assets/level1 texture/spikes_short_01.png" id="6_d4pc4"]
+[ext_resource type="Texture2D" uid="uid://dvkgic1veemqw" path="res://assets/level1 texture/platform_support_medium_02.png" id="7_eprha"]
+[ext_resource type="Texture2D" uid="uid://be4vss21xvh2t" path="res://assets/level1 texture/finish_portal.png" id="8_511ym"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yh8r4"]
+size = Vector2(1376, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wnojy"]
+size = Vector2(188, 106)
+
+[node name="level1" type="StaticBody2D" unique_id=678872422]
+process_mode = 3
+
+[node name="background" type="Sprite2D" parent="." unique_id=874837842]
+position = Vector2(576, 324.20102)
+scale = Vector2(0.858631, 0.8565417)
+texture = ExtResource("1_s3mfy")
+
+[node name="player" parent="." unique_id=406407189 instance=ExtResource("1_yh8r4")]
+position = Vector2(0, 331)
+scale = Vector2(0.3, 0.3)
+
+[node name="text" type="CanvasLayer" parent="player" unique_id=1887670670]
+
+[node name="Label" type="Label" parent="player/text" unique_id=1855080270]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 31
+
+[node name="deathzone" type="Area2D" parent="." unique_id=753073730]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deathzone" unique_id=2068550337]
+position = Vector2(464, 607.5)
+shape = SubResource("RectangleShape2D_yh8r4")
+
+[node name="Sprite2D" type="Sprite2D" parent="deathzone" unique_id=1026002982]
+position = Vector2(576, 607.25)
+scale = Vector2(0.89859605, 0.4766082)
+texture = ExtResource("2_t7tip")
+
+[node name="p1" type="CollisionShape2D" parent="." unique_id=52968741]
+position = Vector2(94, 515)
+shape = SubResource("RectangleShape2D_wnojy")
+
+[node name="Sprite2D" type="Sprite2D" parent="p1" unique_id=1724423814]
+position = Vector2(-0.040777206, -6.499991)
+scale = Vector2(0.44316137, 0.39308175)
+texture = ExtResource("3_wnojy")
+
+[node name="spike1" type="Area2D" parent="." unique_id=873298499]
+position = Vector2(372, 513)
+
+[node name="Sprite2D" type="Sprite2D" parent="spike1" unique_id=1166870214]
+position = Vector2(-127.25001, 37.00001)
+scale = Vector2(0.33955222, 0.3684212)
+texture = ExtResource("4_vkp31")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="spike1" unique_id=535208045]
+position = Vector2(1, -2)
+polygon = PackedVector2Array(-187, 49, -180, 28, -80, 29, -65, 33, -62, 48, -62, 57, -189, 57)
+
+[node name="p2" type="StaticBody2D" parent="." unique_id=1037648125]
+position = Vector2(485, 424)
+
+[node name="Sprite2D" type="Sprite2D" parent="p2" unique_id=1920217368]
+position = Vector2(-124.75002, 69.500015)
+scale = Vector2(0.5442804, 0.5709459)
+texture = ExtResource("5_vkp31")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="p2" unique_id=597429661]
+polygon = PackedVector2Array(-173, 135, -168, 48, -188, 9, -182, -2, -63, -1, -59, 16, -75, 49, -72, 140)
+
+[node name="spike2" type="Area2D" parent="." unique_id=646742119]
+
+[node name="Sprite2D" type="Sprite2D" parent="spike2" unique_id=315279753]
+position = Vector2(468.375, 553)
+scale = Vector2(0.3377439, 0.3623188)
+texture = ExtResource("6_d4pc4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="spike2" unique_id=1469341713]
+polygon = PackedVector2Array(416, 563, 423, 542, 514, 542, 526, 566, 526, 569, 414, 569, 414, 566)
+
+[node name="p3" type="StaticBody2D" parent="." unique_id=132794446]
+position = Vector2(616, 434)
+
+[node name="Sprite2D" type="Sprite2D" parent="p3" unique_id=1092840772]
+position = Vector2(-30.00001, 30.499954)
+scale = Vector2(0.342739, 0.707547)
+texture = ExtResource("3_wnojy")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="p3" unique_id=1646596926]
+position = Vector2(0, 28.377075)
+scale = Vector2(1, 0.8591009)
+polygon = PackedVector2Array(-95, 131, -99, -95, 39, -95, 35, 133)
+
+[node name="spike3" type="Area2D" parent="." unique_id=2034107796]
+
+[node name="Sprite2D" type="Sprite2D" parent="spike3" unique_id=477264137]
+position = Vector2(746.795, 554)
+scale = Vector2(0.5749582, 0.33333316)
+texture = ExtResource("6_d4pc4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="spike3" unique_id=2143504851]
+polygon = PackedVector2Array(653, 567, 668, 546, 824, 543, 845, 567)
+
+[node name="p4" type="StaticBody2D" parent="." unique_id=437570605]
+position = Vector2(4, 4)
+
+[node name="Sprite2D" type="Sprite2D" parent="p4" unique_id=89473551]
+position = Vector2(983.99994, 441.5)
+scale = Vector2(1.2519085, 0.96309966)
+texture = ExtResource("7_eprha")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="p4" unique_id=636705089]
+polygon = PackedVector2Array(843, 562, 845, 431, 823, 412, 822, 370, 822, 332, 1147, 333, 1147, 564)
+
+[node name="finishportal" type="Area2D" parent="." unique_id=1210714254]
+position = Vector2(3, -6)
+
+[node name="Sprite2D" type="Sprite2D" parent="finishportal" unique_id=750144827]
+position = Vector2(1093.0001, 283.00003)
+scale = Vector2(0.47210306, 0.5792079)
+texture = ExtResource("8_511ym")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="finishportal" unique_id=625361684]
+polygon = PackedVector2Array(1069, 339, 1069, 255, 1078, 245, 1125, 244, 1137, 254, 1137, 339)
+
+[connection signal="body_entered" from="deathzone" to="player" method="_on_deathzone_body_entered"]
+[connection signal="body_entered" from="spike1" to="player" method="_on_spike_1_body_entered"]
+[connection signal="body_entered" from="spike2" to="player" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="spike3" to="player" method="_on_spike_3_body_entered"]
+[connection signal="body_entered" from="finishportal" to="player" method="_on_finishportal_body_entered"]
