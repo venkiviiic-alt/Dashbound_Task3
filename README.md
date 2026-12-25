@@ -113,7 +113,7 @@ The project demonstrates the integration of player resource management, scene tr
 Developed as part of the **Upstart Game Development Internship – Task 3**.
 
 **GitHub Repository:**  
-https://github.com/venkiviiic-alt/Dashbound_Task2
+https://github.com/venkiviiic-alt/Dashbound_Task3
 
 **Gameplay Video:**  
 https://youtu.be/oxKQ36KS9ho
