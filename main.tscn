@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://d133006jw3urx"]
+
+[ext_resource type="Script" uid="uid://brkdwi5esavkx" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://c60m08vi3pous" path="res://assets/MainMenu/backgroundImage.png" id="1_ig7tw"]
+
+[node name="MainMenu" type="Control" unique_id=755062148]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1059293461]
+position = Vector2(576, 326)
+scale = Vector2(0.6907894, 0.69287986)
+texture = ExtResource("1_ig7tw")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=556193272]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 131.0
+offset_right = 956.0
+offset_bottom = 521.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=885846079]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=883416514]
+layout_mode = 2
+theme_override_font_sizes/font_size = 47
+text = "DASHBOUND"
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1929197022]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8745098, 0.07316848, 1)
+theme_override_font_sizes/font_size = 31
+text = "START"
+
+[node name="Button3" type="Button" parent="CenterContainer/VBoxContainer" unique_id=370163732]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.8217862, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "CONTINUE"
+
+[node name="Button2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=784680679]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0, 0.0714052, 1)
+theme_override_font_sizes/font_size = 30
+text = "QUIT"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

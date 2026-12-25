@@ -30,17 +30,23 @@ size = Vector2(303, 58)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eqrsh"]
 size = Vector2(17, 650)
 
-[node name="Node2D" type="Node2D" unique_id=135660365]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3l65w"]
+size = Vector2(20, 199)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjtee"]
+size = Vector2(12.5, 148)
+
+[node name="level1" type="Node2D" unique_id=135660365]
 process_mode = 3
 script = ExtResource("1_jwv3a")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1483726715]
-position = Vector2(574, 323.5)
-scale = Vector2(0.85714287, 0.8599736)
+position = Vector2(578.00006, 320.5)
+scale = Vector2(0.69539195, 0.68544096)
 texture = ExtResource("2_eqrsh")
 
 [node name="player" parent="." unique_id=406407189 instance=ExtResource("2_ootpb")]
-position = Vector2(-1, 224)
+position = Vector2(11, 229)
 scale = Vector2(0.3, 0.3)
 
 [node name="bottom area" type="StaticBody2D" parent="." unique_id=968199932]
@@ -191,8 +197,22 @@ vertical_alignment = 1
 position = Vector2(-8.5, 325)
 shape = SubResource("RectangleShape2D_eqrsh")
 
+[node name="checkpoint1" type="Area2D" parent="." unique_id=235891394]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint1" unique_id=1681339897]
+position = Vector2(466, 344)
+shape = SubResource("RectangleShape2D_3l65w")
+
+[node name="checkpoint2" type="Area2D" parent="." unique_id=238083072]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint2" unique_id=2043336486]
+position = Vector2(1002.75, 419)
+shape = SubResource("RectangleShape2D_rjtee")
+
 [connection signal="body_entered" from="p1" to="." method="_on_p_1_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
 [connection signal="body_entered" from="p3" to="." method="_on_p_3_body_entered"]
 [connection signal="body_entered" from="endpoint" to="." method="_on_endpoint_body_entered"]
+[connection signal="body_entered" from="checkpoint1" to="." method="_on_checkpoint_1_body_entered"]
+[connection signal="body_entered" from="checkpoint2" to="." method="_on_checkpoint_2_body_entered"]

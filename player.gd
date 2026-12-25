@@ -3,7 +3,6 @@ extends CharacterBody2D
 @onready var collision =$CollisionPolygon2D
 @onready var label=$text/Label
 const jumpspeed=-350
-var end=false
 const SPEED=450
 const gravity=980
 const dash=2000
@@ -88,15 +87,6 @@ var collision_polygons={
 		Vector2(161.0, 185.0),
 	])
 }
-func _process(delta: float) -> void:
-	if end:
-		get_tree().paused=true
-		animation.play("idle")
-		if Input.is_action_just_pressed("next"):
-			get_tree().paused=false
-			get_tree().change_scene_to_file("res://level1.tscn")
-			end=false
-	
 func _physics_process(delta):
 	if get_tree().paused:
 		return
@@ -104,8 +94,6 @@ func _physics_process(delta):
 		dash_duration_timer-=delta
 	if timer>0:
 		timer=timer-delta
-	if Input.is_action_just_pressed("restart"):
-		get_tree().reload_current_scene()
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y=jumpspeed
 	if Input.is_action_pressed("right"):
@@ -147,19 +135,3 @@ func _physics_process(delta):
 	update_collision()
 func update_collision():
 	collision.polygon = collision_polygons[animation.animation]
-func _ready():
-	pos=global_position
-func _on_spike_1_body_entered(body:CharacterBody2D) -> void:
-	body.global_position=pos
-func _on_area_2d_body_entered(body:CharacterBody2D) -> void:
-	body.global_position=pos
-func _on_spike_3_body_entered(body:CharacterBody2D) -> void:
-	body.global_position=pos
-func _on_finishportal_body_entered(body:CharacterBody2D) -> void:
-	get_tree().paused=true
-	label.visible=true
-	label.text="LEVEL COMPLETED press ENTER for next level"
-	label.position=Vector2(150,100)
-	end=true
-func _on_deathzone_body_entered(body:CharacterBody2D) -> void:
-	body.global_position=pos

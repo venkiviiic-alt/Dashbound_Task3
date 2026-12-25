@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c3f0sxrqttclf"]
+
+[ext_resource type="Script" uid="uid://b2ry0y3agl1lt" path="res://text.gd" id="1_aohfb"]
+
+[node name="Text" type="CanvasLayer" unique_id=331623645]
+script = ExtResource("1_aohfb")
+
+[node name="Label" type="Label" parent="." unique_id=260561694]
+offset_left = 914.0
+offset_top = 20.0
+offset_right = 1072.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.99215686, 0, 0.016056921, 1)
+theme_override_font_sizes/font_size = 20
+text = "LIFE REMAINING"
+
+[node name="Label2" type="Label" parent="." unique_id=832244873]
+offset_left = 1090.0
+offset_top = 19.0
+offset_right = 1120.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.946875, 0, 0.010392746, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="pausButton" type="Control" parent="." unique_id=2145409268]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="pausButton" unique_id=335637359]
+process_mode = 3
+layout_mode = 0
+offset_left = 14.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 31
+text = "PAUSE"
+
+[connection signal="pressed" from="pausButton/Button" to="." method="_on_button_pressed"]

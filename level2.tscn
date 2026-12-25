@@ -31,17 +31,27 @@ size = Vector2(50, 46)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3opl0"]
 size = Vector2(87.375, 10.5)
 
-[node name="Node2D" type="Node2D" unique_id=1314471355]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8rrl"]
+size = Vector2(5.5, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwvnx"]
+size = Vector2(26, 231)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ou0f"]
+size = Vector2(15, 209)
+
+[node name="level2" type="Node2D" unique_id=1314471355]
 process_mode = 3
 script = ExtResource("1_21xmu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=189072517]
-position = Vector2(579.00006, 325.5)
-scale = Vector2(0.8616072, 0.8626156)
+position = Vector2(576, 325.50003)
+scale = Vector2(0.6894075, 0.6918173)
 texture = ExtResource("2_r8rrl")
 
 [node name="player" parent="." unique_id=406407189 instance=ExtResource("1_y0xe8")]
-position = Vector2(5, 299)
+position = Vector2(17, 301)
+rotation = -0.027890578
 scale = Vector2(0.3, 0.3)
 
 [node name="ground" type="StaticBody2D" parent="." unique_id=749119253]
@@ -197,10 +207,31 @@ polygon = PackedVector2Array(1113, 415, 1113, 364, 1118, 358, 1141, 358, 1146, 3
 [node name="Label" type="Label" parent="canvas" unique_id=786085607]
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 40
+
+[node name="checkpoint3" type="Area2D" parent="." unique_id=1685120172]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint3" unique_id=970790928]
+position = Vector2(312, 385)
+shape = SubResource("RectangleShape2D_r8rrl")
+
+[node name="checkpoint4" type="Area2D" parent="." unique_id=714161860]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint4" unique_id=1301418662]
+position = Vector2(15, 311)
+shape = SubResource("RectangleShape2D_lwvnx")
+
+[node name="checkpoint5" type="Area2D" parent="." unique_id=1505087388]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint5" unique_id=184468791]
+position = Vector2(889, 317)
+shape = SubResource("RectangleShape2D_4ou0f")
 
 [connection signal="body_entered" from="p1" to="." method="_on_p_1_body_entered"]
 [connection signal="body_entered" from="p2" to="." method="_on_lazer_light_body_entered"]
 [connection signal="body_entered" from="p3" to="." method="_on_p_3_body_entered"]
 [connection signal="body_entered" from="p4" to="." method="_on_p_4_body_entered"]
 [connection signal="body_entered" from="finalPoint" to="." method="_on_final_point_body_entered"]
+[connection signal="body_entered" from="checkpoint3" to="." method="_on_checkpoint_3_body_entered"]
+[connection signal="body_entered" from="checkpoint4" to="." method="_on_checkpoint_4_body_entered"]
+[connection signal="body_entered" from="checkpoint5" to="." method="_on_checkpoint_5_body_entered"]

@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="dashbound"
-run/main_scene="uid://cqef1dsdtikhy"
+run/main_scene="uid://d133006jw3urx"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://cuaqfvh3t4rcn"
+Text="*uid://c3f0sxrqttclf"
 
 [display]
 
